@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mathematics Weekly Assessment - Week 13 (First Secondary)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy-dark: #0F3B5A;
+      --navy-mid: #114B6B;
+      --orange-main: #D97A2B;
+      --orange-accent: #D9772B;
+      --emerald: #0F766E;
+      --emerald-soft: #ECFDF5;
+      --bg-light: #EBFDFF;
+      --bg-canvas: #E2E8F0;
+      --border-soft: #CBD5E1;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --paper-width: 210mm;
+      --paper-min-height: 297mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', 'Cairo', sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      line-height: 1.55;
+      padding-top: 74px;
+      padding-bottom: 44px;
+    }
+
+    /* Native Self-Contained Math Typography (100% Offline & Mobile Safe) */
+    .math-font {
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+      font-size: 1.07em;
+      letter-spacing: 0.2px;
+    }
+
+    .math-var {
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+      font-style: italic;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+      font-size: 0.94em;
+      line-height: 1.12;
+    }
+
+    .frac-num {
+      border-bottom: 1.4px solid currentColor;
+      padding: 0 4px 1px 4px;
+      text-align: center;
+    }
+
+    .frac-den {
+      padding: 1px 4px 0 4px;
+      text-align: center;
+    }
+
+    .sqrt {
+      display: inline-flex;
+      align-items: baseline;
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+    }
+
+    .sqrt-sym {
+      font-size: 1.15em;
+      margin-right: 1px;
+    }
+
+    .sqrt-body {
+      border-top: 1.3px solid currentColor;
+      padding: 0 3px;
+    }
+
+    .overline {
+      text-decoration: overline;
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+    }
+
+    .vec {
+      display: inline-block;
+      position: relative;
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+    }
+
+    .vec::before {
+      content: "→";
+      position: absolute;
+      top: -0.62em;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 0.8em;
+      line-height: 1;
+    }
+
+    .line-both {
+      display: inline-block;
+      position: relative;
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+    }
+
+    .line-both::before {
+      content: "↔";
+      position: absolute;
+      top: -0.62em;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 0.8em;
+      line-height: 1;
+    }
+
+    /* Interactive Toolbar */
+    .control-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      min-height: 60px;
+      background: var(--navy-dark);
+      color: #F8FAFC;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 20px;
+      gap: 10px;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(15, 59, 90, 0.25);
+      direction: rtl;
+      font-family: 'Cairo', sans-serif;
+      border-bottom: 2px solid var(--orange-main);
+    }
+
+    .toolbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 15px;
+      color: #FFFFFF;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      background: var(--navy-mid);
+      color: #F8FAFC;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #195E85;
+      border-color: var(--orange-main);
+    }
+
+    .btn.active {
+      background: var(--orange-main);
+      border-color: #FDBA74;
+      color: #FFFFFF;
+    }
+
+    .btn-primary {
+      background: var(--emerald);
+      border-color: #14B8A6;
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: #115E59;
+    }
+
+    .btn-danger {
+      background: #DC2626;
+      border-color: #B91C1C;
+      color: #FFFFFF;
+      padding: 3px 8px;
+      font-size: 11px;
+    }
+
+    /* Header & Footer Customizer Panel */
+    .customizer-panel {
+      display: none;
+      position: fixed;
+      top: 64px;
+      right: 20px;
+      width: 360px;
+      max-width: 92vw;
+      background: #FFFFFF;
+      border: 1.5px solid var(--navy-mid);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 12px 28px rgba(15, 59, 90, 0.22);
+      z-index: 999;
+      direction: rtl;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .customizer-panel.open {
+      display: block;
+    }
+
+    .customizer-panel h4 {
+      margin-bottom: 12px;
+      color: var(--navy-dark);
+      font-size: 15px;
+      border-bottom: 2px solid var(--orange-main);
+      padding-bottom: 6px;
+    }
+
+    .form-group {
+      margin-bottom: 10px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--navy-dark);
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 6px 10px;
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      font-family: 'Cairo', 'Inter', sans-serif;
+      font-size: 13px;
+    }
+
+    /* A4 Sheet Container */
+    .sheets-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .a4-page {
+      width: var(--paper-width);
+      min-height: var(--paper-min-height);
+      background: #FFFFFF;
+      box-shadow: 0 10px 30px rgba(15, 59, 90, 0.16);
+      padding: 14mm 16mm 16mm 16mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    body.preview-mode .a4-page {
+      transform: scale(0.82);
+      transform-origin: top center;
+      margin-bottom: -45mm;
+      outline: 2px dashed var(--orange-main);
+    }
+
+    /* Header */
+    .doc-header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
+      color: #FFFFFF;
+      border-radius: 8px;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      direction: rtl;
+      font-family: 'Cairo', sans-serif;
+      border-bottom: 3px solid var(--orange-main);
+    }
+
+    .header-badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .header-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .group-banner {
+      display: inline-block;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy-dark);
+      border-bottom: 2.5px solid var(--orange-main);
+      padding-bottom: 2px;
+      margin-bottom: 14px;
+    }
+
+    /* Clean Question Cards */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex-grow: 1;
+    }
+
+    .question-card {
+      border: 1.5px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 12px 15px;
+      background: #FFFFFF;
+      position: relative;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .q-top-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .q-number {
+      min-width: 30px;
+      height: 30px;
+      background: var(--navy-dark);
+      color: #FFFFFF;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      border: 2px solid var(--orange-main);
+    }
+
+    .q-body-wrapper {
+      flex: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .q-prompt {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-main);
+      flex: 1;
+      line-height: 1.75;
+    }
+
+    .q-prompt p {
+      margin-bottom: 4px;
+    }
+
+    .q-figure {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--bg-light);
+      border: 1px solid #BAE6FD;
+      border-radius: 8px;
+      padding: 6px;
+    }
+
+    .q-delete-btn {
+      display: none;
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 10;
+    }
+
+    body.edit-mode .q-delete-btn {
+      display: inline-flex;
+    }
+
+    body.edit-mode [contenteditable="true"] {
+      outline: 1.5px dashed var(--orange-main);
+      background-color: #FFF7ED;
+      border-radius: 4px;
+      padding: 2px 4px;
+    }
+
+    /* Detailed Solution Block */
+    .solution-box {
+      margin-top: 10px;
+      padding: 10px 14px;
+      background: #F8FAFC;
+      border-left: 4px solid var(--emerald);
+      border-radius: 0 8px 8px 0;
+      font-size: 14.5px;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .solution-box.hidden {
+      display: none !important;
+    }
+
+    .sol-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sol-steps {
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .sol-steps div {
+      margin-bottom: 6px;
+      line-height: 1.85;
+    }
+
+    .sol-final {
+      display: inline-block;
+      background: var(--emerald-soft);
+      color: #065F46;
+      border: 1px solid #6EE7B7;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 6px;
+      margin-top: 4px;
+    }
+
+    .sol-visual {
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 4px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Footer */
+    .doc-footer {
+      margin-top: 14px;
+      padding-top: 8px;
+      border-top: 2px solid var(--navy-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    svg.geogebra-canvas {
+      font-family: 'Inter', sans-serif;
+      user-select: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+      body {
+        background: #FFFFFF;
+        padding: 0;
+        margin: 0;
+      }
+      .control-bar, .customizer-panel, .q-delete-btn {
+        display: none !important;
+      }
+      body.preview-mode .a4-page {
+        transform: none !important;
+        margin: 0 !important;
+        outline: none !important;
+      }
+      .sheets-container {
+        gap: 0;
+      }
+      .a4-page {
+        width: 210mm;
+        min-height: 297mm;
+        box-shadow: none;
+        margin: 0;
+        padding: 12mm 14mm 12mm 14mm;
+        page-break-after: always;
+      }
+      .a4-page:last-child {
+        page-break-after: auto;
+      }
+      .doc-header, .q-number, .solution-box, .sol-final, .q-figure {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Control Toolbar -->
+  <div class="control-bar">
+    <div class="toolbar-brand">
+      <span>📐 البروتوكول الرياضي التفاعلي (A4)</span>
+    </div>
+    <div class="toolbar-actions">
+      <button class="btn" id="btnToggleEdit" onclick="toggleEditMode()">✏️ تعديل النصوص</button>
+      <button class="btn" onclick="addNewQuestion()">➕ إضافة سؤال</button>
+      <button class="btn active" id="btnToggleSolutions" onclick="toggleSolutions()">👁️ إخفاء/إظهار الإجابات</button>
+      <button class="btn" onclick="toggleCustomizer()">⚙️ تخصيص الهيدر والفوتر</button>
+      <button class="btn" id="btnPreviewA4" onclick="togglePreviewA4()">📄 معاينة A4</button>
+      <button class="btn btn-primary" onclick="window.print()">🖨️ حفظ PDF / طباعة</button>
+    </div>
+  </div>
+
+  <!-- Header & Footer Customizer Drawer -->
+  <div class="customizer-panel" id="customizerPanel">
+    <h4>تخصيص الهيدر والفوتر</h4>
+    <div class="form-group">
+      <label>يمين الهيدر (المادة):</label>
+      <input type="text" id="inpHeaderRight" value="الرياضيات لغات" oninput="updateHeaderFooter()">
+    </div>
+    <div class="form-group">
+      <label>وسط الهيدر (الصف والتقييم):</label>
+      <input type="text" id="inpHeaderCenter" value="للصف الأول الثانوي — التقييمات الأسبوعية" oninput="updateHeaderFooter()">
+    </div>
+    <div class="form-group">
+      <label>يسار الهيدر (الأسبوع):</label>
+      <input type="text" id="inpHeaderLeft" value="الأسبوع الثالث عشر (13)" oninput="updateHeaderFooter()">
+    </div>
+    <div class="form-group">
+      <label>عنوان المجموعة:</label>
+      <input type="text" id="inpGroupTitle" value="First group:" oninput="updateHeaderFooter()">
+    </div>
+    <div class="form-group">
+      <label>نص الفوتر الأيسر:</label>
+      <input type="text" id="inpFooterLeft" value="Mathematics — First Secondary (Week 13)" oninput="updateHeaderFooter()">
+    </div>
+    <div class="form-group">
+      <label>نص الفوتر الأيمن:</label>
+      <input type="text" id="inpFooterRight" value="Model Answer & GeoGebra Constructions" oninput="updateHeaderFooter()">
+    </div>
+    <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="toggleCustomizer()">إغلاق</button>
+  </div>
+
+  <!-- Main A4 Sheet -->
+  <div class="sheets-container" id="sheetsContainer">
+    <div class="a4-page" id="page1">
+      <div>
+        <header class="doc-header">
+          <span class="header-badge" id="hdrRight">الرياضيات لغات</span>
+          <span class="header-title" id="hdrCenter">للصف الأول الثانوي — التقييمات الأسبوعية</span>
+          <span class="header-badge" id="hdrLeft">الأسبوع الثالث عشر (13)</span>
+        </header>
+
+        <div class="group-banner" id="grpTitle">First group:</div>
+
+        <div class="questions-list" id="questionsList">
+
+          <!-- QUESTION 1 -->
+          <div class="question-card" data-q="1">
+            <button class="btn btn-danger q-delete-btn" onclick="deleteQuestion(this)">🗑️ حذف</button>
+            <div class="q-top-row">
+              <div class="q-number">1</div>
+              <div class="q-body-wrapper">
+                <div class="q-prompt">
+                  <p>Find in R the S.S. of the inequality: <span class="math-font"><span class="math-var">x</span><sup>2</sup> ≥ 6<span class="math-var">x</span> − 9</span></p>
+                </div>
+              </div>
+            </div>
+            <div class="solution-box">
+              <div class="sol-grid">
+                <div class="sol-steps">
+                  <div><strong>1. Rearrange to standard form:</strong> <span class="math-font"><span class="math-var">x</span><sup>2</sup> − 6<span class="math-var">x</span> + 9 ≥ 0</span></div>
+                  <div><strong>2. Factorize the quadratic expression:</strong> <span class="math-font">(<span class="math-var">x</span> − 3)<sup>2</sup> ≥ 0</span></div>
+                  <div><strong>3. Sign analysis:</strong> ∵ <span class="math-font">(<span class="math-var">x</span> − 3)<sup>2</sup> ≥ 0</span> for every <span class="math-font"><span class="math-var">x</span> ∈ R</span>, and equals <span class="math-font">0</span> at <span class="math-font"><span class="math-var">x</span> = 3</span>, the inequality holds for all real numbers.</div>
+                  <div class="sol-final"><span class="math-font">∴ S.S. = R = ]−∞, ∞[</span></div>
+                </div>
+                <div class="sol-visual">
+                  <svg class="geogebra-canvas" width="235" height="68" viewBox="0 0 235 68">
+                    <defs>
+                      <pattern id="grid1" width="15" height="15" patternUnits="userSpaceOnUse">
+                        <path d="M 15 0 L 0 0 0 15" fill="none" stroke="#f1f5f9" stroke-width="0.8"/>
+                      </pattern>
+                    </defs>
+                    <rect width="235" height="68" fill="url(#grid1)"/>
+                    <line x1="14" y1="38" x2="221" y2="38" stroke="#0F3B5A" stroke-width="3.2"/>
+                    <polygon points="10,38 18,34 18,42" fill="#0F3B5A"/>
+                    <polygon points="225,38 217,34 217,42" fill="#0F3B5A"/>
+                    <line x1="65" y1="34" x2="65" y2="42" stroke="#334155" stroke-width="1.2"/>
+                    <line x1="117.5" y1="33" x2="117.5" y2="43" stroke="#D97A2B" stroke-width="1.8"/>
+                    <line x1="170" y1="34" x2="170" y2="42" stroke="#334155" stroke-width="1.2"/>
+                    <circle cx="117.5" cy="38" r="4.2" fill="#D97A2B" stroke="#FFFFFF" stroke-width="1.2"/>
+                    <text x="117.5" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">0</text>
+                    <text x="65" y="23" text-anchor="middle" font-size="11" font-weight="700" fill="#0F3B5A">+ + +</text>
+                    <text x="170" y="23" text-anchor="middle" font-size="11" font-weight="700" fill="#0F3B5A">+ + +</text>
+                    <text x="117.5" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">x = 3</text>
+                    <text x="20" y="56" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">-∞</text>
+                    <text x="215" y="56" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">+∞</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- QUESTION 2 -->
+          <div class="question-card" data-q="2">
+            <button class="btn btn-danger q-delete-btn" onclick="deleteQuestion(this)">🗑️ حذف</button>
+            <div class="q-top-row">
+              <div class="q-number">2</div>
+              <div class="q-body-wrapper">
+                <div class="q-prompt">
+                  <p>Find in R the S.S. of the inequality: <span class="math-font">7 + <span class="math-var">x</span><sup>2</sup> − 8<span class="math-var">x</span> &lt; 0</span></p>
+                </div>
+              </div>
+            </div>
+            <div class="solution-box">
+              <div class="sol-grid">
+                <div class="sol-steps">
+                  <div><strong>1. Rearrange &amp; find roots:</strong> <span class="math-font"><span class="math-var">x</span><sup>2</sup> − 8<span class="math-var">x</span> + 7 &lt; 0</span></div>
+                  <div>Set <span class="math-font"><span class="math-var">x</span><sup>2</sup> − 8<span class="math-var">x</span> + 7 = 0 ⟹ (<span class="math-var">x</span> − 1)(<span class="math-var">x</span> − 7) = 0 ⟹ <span class="math-var">x</span> = 1</span> or <span class="math-font"><span class="math-var">x</span> = 7</span></div>
+                  <div><strong>2. Sign of <span class="math-font"><span class="math-var">f</span>(<span class="math-var">x</span>) = <span class="math-var">x</span><sup>2</sup> − 8<span class="math-var">x</span> + 7</span>:</strong> ∵ coefficient of <span class="math-font"><span class="math-var">x</span><sup>2</sup></span> is <span class="math-font">1 &gt; 0</span>, it is negative inside the interval between the two roots <span class="math-font">]1, 7[</span>.</div>
+                  <div class="sol-final"><span class="math-font">∴ S.S. = ]1, 7[</span></div>
+                </div>
+                <div class="sol-visual">
+                  <svg class="geogebra-canvas" width="235" height="68" viewBox="0 0 235 68">
+                    <rect width="235" height="68" fill="url(#grid1)"/>
+                    <line x1="14" y1="38" x2="221" y2="38" stroke="#64748b" stroke-width="1.6"/>
+                    <polygon points="10,38 17,34.5 17,41.5" fill="#64748b"/>
+                    <polygon points="225,38 218,34.5 218,41.5" fill="#64748b"/>
+                    <line x1="72" y1="38" x2="163" y2="38" stroke="#D97A2B" stroke-width="3.5"/>
+                    <circle cx="72" cy="38" r="4.3" fill="#FFFFFF" stroke="#D97A2B" stroke-width="2"/>
+                    <circle cx="163" cy="38" r="4.3" fill="#FFFFFF" stroke="#D97A2B" stroke-width="2"/>
+                    <text x="40" y="23" text-anchor="middle" font-size="11" font-weight="700" fill="#0F3B5A">+ +</text>
+                    <text x="117.5" y="23" text-anchor="middle" font-size="12" font-weight="800" fill="#D97A2B">− − −</text>
+                    <text x="195" y="23" text-anchor="middle" font-size="11" font-weight="700" fill="#0F3B5A">+ +</text>
+                    <text x="72" y="22" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">0</text>
+                    <text x="163" y="22" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">0</text>
+                    <text x="72" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">1</text>
+                    <text x="163" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">7</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- QUESTION 3 -->
+          <div class="question-card" data-q="3">
+            <button class="btn btn-danger q-delete-btn" onclick="deleteQuestion(this)">🗑️ حذف</button>
+            <div class="q-top-row">
+              <div class="q-number">3</div>
+              <div class="q-body-wrapper">
+                <div class="q-prompt">
+                  <p>If <span class="math-font">4 tan <span class="math-var">θ</span> = 3</span>, where <span class="math-font"><span class="math-var">θ</span> ∈ ]π, <span class="frac"><span class="frac-num">3π</span><span class="frac-den">2</span></span>[</span>, find the value of:</p>
+                  <p><span class="math-font">sin(180° − <span class="math-var">θ</span>) + tan(360° − <span class="math-var">θ</span>) + 2 sin(270° − <span class="math-var">θ</span>)</span></p>
+                </div>
+              </div>
+            </div>
+            <div class="solution-box">
+              <div class="sol-grid">
+                <div class="sol-steps">
+                  <div><strong>1. Determine quadrant &amp; ratios:</strong> ∵ <span class="math-font">tan <span class="math-var">θ</span> = <span class="frac"><span class="frac-num">3</span><span class="frac-den">4</span></span></span> and <span class="math-font"><span class="math-var">θ</span> ∈ ]180°, 270°[</span> (3rd Quadrant).</div>
+                  <div>Hypotenuse <span class="math-font"><span class="math-var">r</span> = <span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">(−3)<sup>2</sup> + (−4)<sup>2</sup></span></span> = 5 ⟹ sin <span class="math-var">θ</span> = −<span class="frac"><span class="frac-num">3</span><span class="frac-den">5</span></span>, &nbsp; cos <span class="math-var">θ</span> = −<span class="frac"><span class="frac-num">4</span><span class="frac-den">5</span></span></span></div>
+                  <div><strong>2. Simplify the expression:</strong></div>
+                  <div><span class="math-font">sin(180° − <span class="math-var">θ</span>) + tan(360° − <span class="math-var">θ</span>) + 2 sin(270° − <span class="math-var">θ</span>) = sin <span class="math-var">θ</span> − tan <span class="math-var">θ</span> − 2 cos <span class="math-var">θ</span></span></div>
+                  <div><strong>3. Substitute values:</strong> <span class="math-font">= (−<span class="frac"><span class="frac-num">3</span><span class="frac-den">5</span></span>) − (<span class="frac"><span class="frac-num">3</span><span class="frac-den">4</span></span>) − 2(−<span class="frac"><span class="frac-num">4</span><span class="frac-den">5</span></span>) = −<span class="frac"><span class="frac-num">3</span><span class="frac-den">5</span></span> + <span class="frac"><span class="frac-num">8</span><span class="frac-den">5</span></span> − <span class="frac"><span class="frac-num">3</span><span class="frac-den">4</span></span> = 1 − <span class="frac"><span class="frac-num">3</span><span class="frac-den">4</span></span> = <span class="frac"><span class="frac-num">1</span><span class="frac-den">4</span></span></span></div>
+                  <div class="sol-final"><span class="math-font">∴ Value = <span class="frac"><span class="frac-num">1</span><span class="frac-den">4</span></span> = 0.25</span></div>
+                </div>
+                <div class="sol-visual">
+                  <svg class="geogebra-canvas" width="165" height="145" viewBox="0 0 165 145">
+                    <rect width="165" height="145" fill="url(#grid1)"/>
+                    <line x1="10" y1="62" x2="155" y2="62" stroke="#334155" stroke-width="1.3"/>
+                    <polygon points="158,62 151,59 151,65" fill="#334155"/>
+                    <line x1="92" y1="8" x2="92" y2="138" stroke="#334155" stroke-width="1.3"/>
+                    <polygon points="92,5 89,12 95,12" fill="#334155"/>
+                    <text x="148" y="55" font-size="10" font-weight="700" fill="#334155">x</text>
+                    <text x="98" y="15" font-size="10" font-weight="700" fill="#334155">y</text>
+                    <polygon points="92,62 28,62 28,110" fill="rgba(15, 59, 90, 0.12)" stroke="none"/>
+                    <line x1="28" y1="62" x2="28" y2="110" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="3,2"/>
+                    <line x1="92" y1="62" x2="28" y2="110" stroke="#0F3B5A" stroke-width="2.2"/>
+                    <polyline points="28,70 36,70 36,62" fill="none" stroke="#475569" stroke-width="1.1"/>
+                    <path d="M 108 62 A 16 16 0 1 0 79.2 71.6" fill="none" stroke="#D97A2B" stroke-width="1.6"/>
+                    <text x="72" y="45" font-size="11" font-weight="700" fill="#D97A2B">θ</text>
+                    <circle cx="28" cy="110" r="3.5" fill="#0F3B5A"/>
+                    <text x="58" y="56" text-anchor="middle" font-size="10" font-weight="700" fill="#0F172A">-4</text>
+                    <text x="17" y="89" text-anchor="middle" font-size="10" font-weight="700" fill="#0F172A">-3</text>
+                    <text x="65" y="96" text-anchor="middle" font-size="10" font-weight="800" fill="#0F3B5A">5</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- QUESTION 4 -->
+          <div class="question-card" data-q="4">
+            <button class="btn btn-danger q-delete-btn" onclick="deleteQuestion(this)">🗑️ حذف</button>
+            <div class="q-top-row">
+              <div class="q-number">4</div>
+              <div class="q-body-wrapper">
+                <div class="q-prompt">
+                  <p>In the opposite figure:</p>
+                  <p><span class="math-var">ABC</span> is a triangle in which <span class="math-font"><span class="math-var">AB</span> = 15 cm</span>, <span class="math-font"><span class="math-var">AC</span> = 9 cm</span>,</p>
+                  <p><span class="vec"><span class="math-var">AD</span></span> bisects <span class="math-font">∠<span class="math-var">BAC</span></span> to intersect <span class="overline"><span class="math-var">BC</span></span> at <span class="math-var">D</span>, if <span class="math-font"><span class="math-var">CD</span> = 6 cm</span>, find the length of <span class="overline"><span class="math-var">BD</span></span>, <span class="overline"><span class="math-var">AD</span></span>.</p>
+                </div>
+                <div class="q-figure">
+                  <svg class="geogebra-canvas" width="215" height="135" viewBox="0 0 215 135">
+                    <polygon points="63.2,24.7 24,114 192,114" fill="rgba(15, 59, 90, 0.05)" stroke="#0F172A" stroke-width="2" stroke-linejoin="round"/>
+                    <line x1="63.2" y1="24.7" x2="72" y2="114" stroke="#0F766E" stroke-width="1.9"/>
+                    <path d="M 55.6 42.1 A 19 19 0 0 0 65.1 43.6" fill="none" stroke="#D97A2B" stroke-width="1.3"/>
+                    <path d="M 65.1 43.6 A 19 19 0 0 0 78.7 35.8" fill="none" stroke="#D97A2B" stroke-width="1.3"/>
+                    <text x="56" y="54" font-size="9" font-weight="800" fill="#D97A2B">×</text>
+                    <text x="72" y="50" font-size="9" font-weight="800" fill="#D97A2B">×</text>
+                    <circle cx="63.2" cy="24.7" r="3" fill="#0F3B5A"/>
+                    <circle cx="24" cy="114" r="3" fill="#0F3B5A"/>
+                    <circle cx="192" cy="114" r="3" fill="#0F3B5A"/>
+                    <circle cx="72" cy="114" r="3" fill="#0F766E"/>
+                    <text x="63" y="17" text-anchor="middle" font-size="12" font-weight="800" fill="#0F172A">A</text>
+                    <text x="14" y="118" text-anchor="middle" font-size="12" font-weight="800" fill="#0F172A">C</text>
+                    <text x="201" y="118" text-anchor="middle" font-size="12" font-weight="800" fill="#0F172A">B</text>
+                    <text x="72" y="128" text-anchor="middle" font-size="12" font-weight="800" fill="#0F766E">D</text>
+                    <text x="33" y="68" text-anchor="end" font-size="11" font-weight="700" fill="#0F3B5A">9 cm</text>
+                    <text x="136" y="64" text-anchor="start" font-size="11" font-weight="700" fill="#0F3B5A">15 cm</text>
+                    <text x="48" y="127" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">6 cm</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div class="solution-box">
+              <div class="sol-steps">
+                <div><strong>1. Find <span class="math-var">BD</span> (Interior Angle Bisector Theorem):</strong> ∵ <span class="math-font"><span class="vec"><span class="math-var">AD</span></span></span> bisects <span class="math-font">∠<span class="math-var">BAC</span></span> internally <span class="math-font">⟹ <span class="frac"><span class="frac-num"><span class="math-var">AB</span></span><span class="frac-den"><span class="math-var">AC</span></span></span> = <span class="frac"><span class="frac-num"><span class="math-var">BD</span></span><span class="frac-den"><span class="math-var">CD</span></span></span></span></div>
+                <div><span class="math-font"><span class="frac"><span class="frac-num">15</span><span class="frac-den">9</span></span> = <span class="frac"><span class="frac-num"><span class="math-var">BD</span></span><span class="frac-den">6</span></span> ⟹ <span class="math-var">BD</span> = <span class="frac"><span class="frac-num">15 × 6</span><span class="frac-den">9</span></span> = 10 cm</span></div>
+                <div><strong>2. Find <span class="math-var">AD</span> (Length of Interior Bisector):</strong> <span class="math-font"><span class="math-var">AD</span> = <span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body"><span class="math-var">AB</span> · <span class="math-var">AC</span> − <span class="math-var">BD</span> · <span class="math-var">CD</span></span></span> = <span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">15 × 9 − 10 × 6</span></span> = <span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">135 − 60</span></span> = <span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">75</span></span> = 5<span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">3</span></span> cm</span></div>
+                <div class="sol-final"><span class="math-font">∴ <span class="math-var">BD</span> = 10 cm, &nbsp; <span class="math-var">AD</span> = 5<span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">3</span></span> cm ≈ 8.66 cm</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- QUESTION 5 -->
+          <div class="question-card" data-q="5">
+            <button class="btn btn-danger q-delete-btn" onclick="deleteQuestion(this)">🗑️ حذف</button>
+            <div class="q-top-row">
+              <div class="q-number">5</div>
+              <div class="q-body-wrapper">
+                <div class="q-prompt">
+                  <p>In the opposite figure:</p>
+                  <p><span class="math-var">ABC</span> is a triangle in which <span class="math-font"><span class="math-var">AB</span> = 12 cm</span>, <span class="math-font"><span class="math-var">AC</span> = 9 cm</span>,</p>
+                  <p><span class="vec"><span class="math-var">AD</span></span> bisects <span class="math-font">∠<span class="math-var">BAC</span></span> externally to intersect <span class="line-both"><span class="math-var">BC</span></span> at <span class="math-var">D</span>, if <span class="math-font"><span class="math-var">BC</span> = 4 cm</span>, find the length of <span class="overline"><span class="math-var">DC</span></span>, <span class="overline"><span class="math-var">AD</span></span>.</p>
+                </div>
+                <div class="q-figure">
+                  <svg class="geogebra-canvas" width="235" height="128" viewBox="0 0 235 128">
+                    <line x1="194" y1="106" x2="96" y2="18.6" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,3"/>
+                    <line x1="18" y1="106" x2="150" y2="106" stroke="#475569" stroke-width="1.6" stroke-dasharray="4,3"/>
+                    <polygon points="119.3,39.4 150,106 194,106" fill="rgba(15, 59, 90, 0.05)" stroke="#0F172A" stroke-width="2" stroke-linejoin="round"/>
+                    <line x1="119.3" y1="39.4" x2="18" y2="106" stroke="#D97A2B" stroke-width="2"/>
+                    <path d="M 107.4 28.8 A 16 16 0 0 0 105.9 48.2" fill="none" stroke="#0F766E" stroke-width="1.3"/>
+                    <path d="M 105.9 48.2 A 16 16 0 0 0 126.0 53.9" fill="none" stroke="#0F766E" stroke-width="1.3"/>
+                    <text x="97" y="39" font-size="9" font-weight="800" fill="#0F766E">×</text>
+                    <text x="110" y="59" font-size="9" font-weight="800" fill="#0F766E">×</text>
+                    <circle cx="119.3" cy="39.4" r="3" fill="#0F3B5A"/>
+                    <circle cx="150" cy="106" r="3" fill="#0F3B5A"/>
+                    <circle cx="194" cy="106" r="3" fill="#0F3B5A"/>
+                    <circle cx="18" cy="106" r="3" fill="#D97A2B"/>
+                    <text x="126" y="34" text-anchor="start" font-size="12" font-weight="800" fill="#0F172A">A</text>
+                    <text x="150" y="120" text-anchor="middle" font-size="12" font-weight="800" fill="#0F172A">C</text>
+                    <text x="203" y="110" text-anchor="start" font-size="12" font-weight="800" fill="#0F172A">B</text>
+                    <text x="12" y="110" text-anchor="end" font-size="12" font-weight="800" fill="#D97A2B">D</text>
+                    <text x="163" y="67" text-anchor="start" font-size="11" font-weight="700" fill="#0F3B5A">12 cm</text>
+                    <text x="129" y="81" text-anchor="end" font-size="11" font-weight="700" fill="#0F3B5A">9 cm</text>
+                    <text x="172" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">4 cm</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div class="solution-box">
+              <div class="sol-steps">
+                <div><strong>1. Find <span class="math-var">DC</span> (Exterior Angle Bisector Theorem):</strong> ∵ <span class="math-font"><span class="vec"><span class="math-var">AD</span></span></span> bisects <span class="math-font">∠<span class="math-var">BAC</span></span> externally <span class="math-font">⟹ <span class="frac"><span class="frac-num"><span class="math-var">AB</span></span><span class="frac-den"><span class="math-var">AC</span></span></span> = <span class="frac"><span class="frac-num"><span class="math-var">DB</span></span><span class="frac-den"><span class="math-var">DC</span></span></span></span></div>
+                <div>Let <span class="math-font"><span class="math-var">DC</span> = <span class="math-var">x</span> cm ⟹ <span class="math-var">DB</span> = <span class="math-var">DC</span> + <span class="math-var">CB</span> = (<span class="math-var">x</span> + 4) cm</span></div>
+                <div><span class="math-font"><span class="frac"><span class="frac-num">12</span><span class="frac-den">9</span></span> = <span class="frac"><span class="frac-num"><span class="math-var">x</span> + 4</span><span class="frac-den"><span class="math-var">x</span></span></span> ⟹ <span class="frac"><span class="frac-num">4</span><span class="frac-den">3</span></span> = <span class="frac"><span class="frac-num"><span class="math-var">x</span> + 4</span><span class="frac-den"><span class="math-var">x</span></span></span> ⟹ 4<span class="math-var">x</span> = 3<span class="math-var">x</span> + 12 ⟹ <span class="math-var">x</span> = 12 cm &nbsp; (∴ <span class="math-var">DC</span> = 12 cm, &nbsp; <span class="math-var">DB</span> = 16 cm)</span></div>
+                <div><strong>2. Find <span class="math-var">AD</span> (Length of Exterior Bisector):</strong> <span class="math-font"><span class="math-var">AD</span> = <span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body"><span class="math-var">DB</span> · <span class="math-var">DC</span> − <span class="math-var">AB</span> · <span class="math-var">AC</span></span></span> = <span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">16 × 12 − 12 × 9</span></span> = <span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">192 − 108</span></span> = <span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">84</span></span> = 2<span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">21</span></span> cm</span></div>
+                <div class="sol-final"><span class="math-font">∴ <span class="math-var">DC</span> = 12 cm, &nbsp; <span class="math-var">AD</span> = 2<span class="sqrt"><span class="sqrt-sym">√</span><span class="sqrt-body">21</span></span> cm ≈ 9.17 cm</span></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="doc-footer">
+        <span id="ftrLeft">Mathematics — First Secondary (Week 13)</span>
+        <span id="ftrRight">Model Answer &amp; GeoGebra Constructions</span>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    let editMode = false;
+    let solutionsVisible = true;
+    let previewMode = false;
+
+    function toggleEditMode() {
+      editMode = !editMode;
+      document.body.classList.toggle("edit-mode", editMode);
+      const btn = document.getElementById("btnToggleEdit");
+      btn.classList.toggle("active", editMode);
+
+      const editableEls = document.querySelectorAll(".q-prompt, .sol-steps, .doc-header span, .group-banner, .doc-footer span");
+      editableEls.forEach(el => {
+        el.setAttribute("contenteditable", editMode ? "true" : "false");
+      });
+    }
+
+    function toggleSolutions() {
+      solutionsVisible = !solutionsVisible;
+      const btn = document.getElementById("btnToggleSolutions");
+      btn.classList.toggle("active", solutionsVisible);
+
+      document.querySelectorAll(".solution-box").forEach(box => {
+        box.classList.toggle("hidden", !solutionsVisible);
+      });
+    }
+
+    function toggleCustomizer() {
+      document.getElementById("customizerPanel").classList.toggle("open");
+    }
+
+    function updateHeaderFooter() {
+      document.getElementById("hdrRight").textContent = document.getElementById("inpHeaderRight").value;
+      document.getElementById("hdrCenter").textContent = document.getElementById("inpHeaderCenter").value;
+      document.getElementById("hdrLeft").textContent = document.getElementById("inpHeaderLeft").value;
+      document.getElementById("grpTitle").textContent = document.getElementById("inpGroupTitle").value;
+      document.getElementById("ftrLeft").textContent = document.getElementById("inpFooterLeft").value;
+      document.getElementById("ftrRight").textContent = document.getElementById("inpFooterRight").value;
+    }
+
+    function togglePreviewA4() {
+      previewMode = !previewMode;
+      document.body.classList.toggle("preview-mode", previewMode);
+      document.getElementById("btnPreviewA4").classList.toggle("active", previewMode);
+    }
+
+    function renumberQuestions() {
+      const cards = document.querySelectorAll(".question-card");
+      cards.forEach((card, idx) => {
+        const num = idx + 1;
+        card.setAttribute("data-q", num);
+        const badge = card.querySelector(".q-number");
+        if (badge) badge.textContent = num;
+      });
+    }
+
+    function deleteQuestion(btn) {
+      const card = btn.closest(".question-card");
+      if (card) {
+        card.remove();
+        renumberQuestions();
+      }
+    }
+
+    function addNewQuestion() {
+      const list = document.getElementById("questionsList");
+      const nextNum = list.querySelectorAll(".question-card").length + 1;
+
+      const card = document.createElement("div");
+      card.className = "question-card";
+      card.setAttribute("data-q", nextNum);
+
+      card.innerHTML = `
+        <button class="btn btn-danger q-delete-btn" onclick="deleteQuestion(this)">🗑️ حذف</button>
+        <div class="q-top-row">
+          <div class="q-number">${nextNum}</div>
+          <div class="q-body-wrapper">
+            <div class="q-prompt" contenteditable="${editMode}">
+              <p>Enter new question text here.</p>
+            </div>
+          </div>
+        </div>
+        <div class="solution-box ${solutionsVisible ? '' : 'hidden'}">
+          <div class="sol-steps" contenteditable="${editMode}">
+            <div><strong>Step 1:</strong> Write detailed solution steps here.</div>
+            <div class="sol-final">∴ Answer = ...</div>
+          </div>
+        </div>
+      `;
+
+      list.appendChild(card);
+      if (!editMode) {
+        toggleEditMode();
+      }
+    }
+  </script>
+</body>
+</html>
